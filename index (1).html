@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PickWise — Honest product picks</title>
+<style>
+  :root {
+    --ink: #1d1d1b;
+    --paper: #faf8f4;
+    --accent: #2f6f4f;
+    --accent-light: #e7f0ea;
+    --line: #e6e1d8;
+    --muted: #6f6b62;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.65;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 6%;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .logo { font-size: 22px; font-weight: 700; }
+  .logo span { color: var(--accent); }
+  nav a {
+    color: var(--ink); text-decoration: none; margin-left: 26px; font-size: 15px;
+  }
+  nav a:hover { color: var(--accent); }
+
+  .hero {
+    padding: 70px 6% 50px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 42px; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.5px; }
+  .hero p { color: var(--muted); max-width: 600px; margin: 0 auto; font-size: 17px; }
+
+  .disclosure {
+    background: var(--accent-light);
+    color: #1f4d35;
+    text-align: center;
+    font-size: 13px;
+    padding: 10px 6%;
+  }
+
+  section { padding: 50px 6%; }
+  .section-title { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+  .section-sub { color: var(--muted); margin-bottom: 36px; font-size: 15px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .post-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .post-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.06); }
+  .post-img {
+    height: 160px;
+    background: #efece4;
+    display: flex; align-items: center; justify-content: center;
+    color: #aaa495; font-size: 14px;
+  }
+  .post-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+  .category {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    width: fit-content;
+  }
+  .post-body h3 { font-size: 18px; margin-bottom: 8px; }
+  .post-body p { color: var(--muted); font-size: 14px; flex: 1; margin-bottom: 16px; }
+  .read-link {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .read-link:hover { text-decoration: underline; }
+
+  .product-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card .thumb {
+    height: 130px;
+    background: #efece4;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #aaa495; font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px; font-weight: 700;
+    background: #fff4d8; color: #8a5a00;
+    padding: 3px 9px; border-radius: 4px;
+    margin-bottom: 10px; width: fit-content;
+  }
+  .product-card h3 { font-size: 17px; margin-bottom: 6px; }
+  .product-card .price { font-weight: 700; font-size: 18px; margin-bottom: 12px; }
+  .product-card p { color: var(--muted); font-size: 13px; margin-bottom: 16px; flex: 1; }
+  .btn {
+    display: block;
+    text-align: center;
+    background: var(--accent);
+    color: #fff;
+    padding: 11px 0;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .btn:hover { background: #245a3f; }
+
+  .newsletter {
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+    border-radius: 12px;
+    padding: 50px 6%;
+    margin: 0 6%;
+  }
+  .newsletter h2 { font-size: 26px; margin-bottom: 10px; }
+  .newsletter p { color: #cfcac3; margin-bottom: 24px; font-size: 15px; }
+  .newsletter form { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .newsletter input {
+    padding: 12px 16px; border-radius: 6px; border: none; font-size: 14px; width: 260px;
+  }
+  .newsletter .btn { width: auto; padding: 12px 24px; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 36px 6%;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer .logo { color: var(--ink); margin-bottom: 8px; }
+
+  @media (max-width: 640px) {
+    nav { display: none; }
+    .hero h1 { font-size: 30px; }
+    .newsletter input { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Pick<span>Wise</span></div>
+  <nav>
+    <a href="#reviews">Reviews</a>
+    <a href="#top-picks">Top picks</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<div class="disclosure">
+  As an affiliate, we may earn a commission from qualifying purchases made through links on this site — at no extra cost to you.
+</div>
+
+<section class="hero">
+  <h1>Honest reviews. Smarter buying decisions.</h1>
+  <p>We test, compare, and research products across every category so you don't have to. No fluff — just picks worth your money.</p>
+</section>
+
+<section id="reviews">
+  <h2 class="section-title">Latest reviews</h2>
+  <p class="section-sub">Fresh breakdowns of products people are searching for right now</p>
+  <div class="grid">
+    <div class="post-card">
+      <div class="post-img">Product photo</div>
+      <div class="post-body">
+        <span class="category">Home</span>
+        <h3>Best robot vacuums of 2026</h3>
+        <p>We compared suction power, mapping accuracy, and price across 8 leading models to find the best value for every budget.</p>
+        <a href="#" class="read-link">Read review →</a>
+      </div>
+    </div>
+    <div class="post-card">
+      <div class="post-img">Product photo</div>
+      <div class="post-body">
+        <span class="category">Tech</span>
+        <h3>Top wireless earbuds under $100</h3>
+        <p>Sound quality, battery life, and call clarity tested side by side — here's what's actually worth buying this year.</p>
+        <a href="#" class="read-link">Read review →</a>
+      </div>
+    </div>
+    <div class="post-card">
+      <div class="post-img">Product photo</div>
+      <div class="post-body">
+        <span class="category">Outdoors</span>
+        <h3>Best camping gear for beginners</h3>
+        <p>From tents to cookware, our starter kit guide helps new campers gear up without overspending.</p>
+        <a href="#" class="read-link">Read review →</a>
+      </div>
+    </div>
+    <div class="post-card">
+      <div class="post-img">Product photo</div>
+      <div class="post-body">
+        <span class="category">Kitchen</span>
+        <h3>Air fryers worth the hype?</h3>
+        <p>We cooked the same five meals in six different air fryers to see which ones actually deliver crispy results.</p>
+        <a href="#" class="read-link">Read review →</a>
+      </div>
+    </div>
+    <div class="post-card">
+      <div class="post-img">Product photo</div>
+      <div class="post-body">
+        <span class="category">Fitness</span>
+        <h3>Best budget adjustable dumbbells</h3>
+        <p>Home gym essentials don't have to break the bank. Here's our pick for the best value adjustable sets.</p>
+        <a href="#" class="read-link">Read review →</a>
+      </div>
+    </div>
+    <div class="post-card">
+      <div class="post-img">Product photo</div>
+      <div class="post-body">
+        <span class="category">Auto</span>
+        <h3>Top dash cams for daily drivers</h3>
+        <p>Clear footage day and night, easy installs, and prices that won't make you wince — our top five picks.</p>
+        <a href="#" class="read-link">Read review →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="top-picks" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <h2 class="section-title">This week's top picks</h2>
+  <p class="section-sub">Editor-recommended products with the best ratings and value</p>
+  <div class="grid">
+    <div class="product-card">
+      <div class="thumb">Product image</div>
+      <span class="badge">Editor's choice</span>
+      <h3>Wireless earbuds</h3>
+      <div class="price">$49.99</div>
+      <p>Excellent battery life and surprisingly clear sound for the price point. Great for daily commutes.</p>
+      <a href="#" class="btn">View deal →</a>
+    </div>
+    <div class="product-card">
+      <div class="thumb">Product image</div>
+      <span class="badge">Best value</span>
+      <h3>Compact air fryer, 4-quart</h3>
+      <div class="price">$79.00</div>
+      <p>Compact, easy to clean, and produces consistently crispy results across most foods we tested.</p>
+      <a href="#" class="btn">View deal →</a>
+    </div>
+    <div class="product-card">
+      <div class="thumb">Product image</div>
+      <span class="badge">Top rated</span>
+      <h3>Robot vacuum with mapping</h3>
+      <div class="price">$199.99</div>
+      <p>Reliable mapping, strong suction, and app scheduling that actually works as advertised.</p>
+      <a href="#" class="btn">View deal →</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="newsletter">
+    <h2>Get our weekly deal roundup</h2>
+    <p>Curated discounts and new reviews straight to your inbox — no spam, unsubscribe anytime.</p>
+    <form>
+      <input type="email" placeholder="Your email address" required>
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Pick<span style="color:var(--accent)">Wise</span></div>
+  <p>© 2026 PickWise. All rights reserved.</p>
+  <p style="margin-top:8px;">Disclosure: PickWise participates in affiliate programs and may earn commissions on qualifying purchases.</p>
+</footer>
+
+</body>
+</html>
